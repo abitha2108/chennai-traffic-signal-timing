@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Chennai Traffic Control</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>SMART TRAFFIC</h2>
+
+<ul>
+<li>Dashboard</li>
+<li>Traffic Input</li>
+<li>Signal Timing</li>
+<li>Live Simulation</li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="header">
+<h1>Smart Chennai Traffic Control Dashboard</h1>
+</div>
+
+<div class="dashboard-grid">
+
+<!-- Traffic Input -->
+<div class="card">
+<h3>Traffic Input</h3>
+
+<label>North Vehicles</label>
+<input type="number" id="north" value="40">
+
+<label>South Vehicles</label>
+<input type="number" id="south" value="20">
+
+<label>East Vehicles</label>
+<input type="number" id="east" value="15">
+
+<label>West Vehicles</label>
+<input type="number" id="west" value="30">
+
+<label class="check">
+<input type="checkbox" id="ambulance">
+Ambulance Detected
+</label>
+
+<button onclick="calculate()">Calculate Signal Timing</button>
+
+</div>
+
+
+<!-- Result -->
+<div class="card">
+<h3>Signal Timing Result</h3>
+
+<div class="result">
+<p>North : <span id="n">0</span> sec</p>
+<p>South : <span id="s">0</span> sec</p>
+<p>East : <span id="e">0</span> sec</p>
+<p>West : <span id="w">0</span> sec</p>
+</div>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+
+<!-- Simulation -->
+<div class="card full">
+<h3>Live Simulation</h3>
+
+<div class="signals">
+
+<div class="signal red">
+<h4>NORTH</h4>
+<span id="sn">0</span>s
+</div>
+
+<div class="signal green">
+<h4>SOUTH</h4>
+<span id="ss">0</span>s
+</div>
+
+<div class="signal yellow">
+<h4>EAST</h4>
+<span id="se">0</span>s
+</div>
+
+<div class="signal red">
+<h4>WEST</h4>
+<span id="sw">0</span>s
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
